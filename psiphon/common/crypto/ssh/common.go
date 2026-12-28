@@ -267,6 +267,9 @@ type NegotiatedAlgorithms struct {
 type Algorithms struct {
 	KeyExchanges   []string
 	Ciphers        []string
+
+	// [Psiphon] PreferAES256 moves AES-256 to the front of the client offer.
+	PreferAES256 bool
 	MACs           []string
 	HostKeys       []string
 	PublicKeyAuths []string
