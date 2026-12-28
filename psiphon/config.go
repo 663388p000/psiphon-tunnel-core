@@ -376,6 +376,17 @@ type Config struct {
 	// will automatically exclude DNS requests from the VPN.
 	AllowDefaultDNSResolverWithBindToDevice bool `json:",omitempty"`
 
+	// DisableSystemDNSResolver stops tunnel-core from using the network's (ISP)
+	// DNS servers and the OS resolver. DNSResolverAlternateServers must be set.
+	DisableSystemDNSResolver bool `json:",omitempty"`
+
+	// SSHPreferAES256 offers AES-256 first in the SSH key exchange.
+	SSHPreferAES256 bool `json:",omitempty"`
+
+	// RequireVerifiedTLSCertificate rejects fronted meek dials which would
+	// accept any server certificate.
+	RequireVerifiedTLSCertificate bool `json:",omitempty"`
+
 	// IPv6Synthesizer is an interface that allows tunnel-core to call into
 	// the host application to synthesize IPv6 addresses. See: IPv6Synthesizer
 	// doc.
