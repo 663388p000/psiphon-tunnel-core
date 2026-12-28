@@ -1118,6 +1118,27 @@ func (t *handshakeTransport) sendKexInit() error {
 		msg.CiphersServerClient = ciphers
 	}
 
+	// [Psiphon]
+	// Prepend only, so every originally offered cipher remains as a fallback.
+	// Obfuscated SSH requires encrypted packet lengths, so it gets CTR, not GCM.
+	if t.config.PreferAES256 && len(t.hostKeys) == 0 {
+		preferred := CipherAES256GCM
+		if t.config.ObfuscatedSSHMode {
+			preferred = CipherAES256CTR
+		}
+		prepend := func(list []string) []string {
+			result := []string{preferred}
+			for _, c := range list {
+				if c != preferred {
+					result = append(result, c)
+				}
+			}
+			return result
+		}
+		msg.CiphersClientServer = prepend(msg.CiphersClientServer)
+		msg.CiphersServerClient = prepend(msg.CiphersServerClient)
+	}
+
 	packet := Marshal(msg)
 
 	// writePacket destroys the contents, so save a copy.
