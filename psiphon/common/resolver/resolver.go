@@ -60,6 +60,9 @@ const (
 
 // NetworkConfig specifies network-level configuration for a Resolver.
 type NetworkConfig struct {
+	// DisableDefaultResolver forbids use of the OS resolver.
+	DisableDefaultResolver bool
+
 
 	// GetDNSServers returns a list of system DNS server addresses (IP:port, or
 	// IP only with port 53 assumed), as determined via OS APIs, in priority
@@ -135,6 +138,9 @@ type NetworkConfig struct {
 }
 
 func (c *NetworkConfig) allowDefaultResolver() bool {
+	if c.DisableDefaultResolver {
+		return false
+	}
 	// When BindToDevice is configured, the standard library resolver is not
 	// used, as the system resolver may not route outside of the VPN.
 	return c.BindToDevice == nil || c.AllowDefaultResolverWithBindToDevice
