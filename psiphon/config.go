@@ -382,9 +382,6 @@ type Config struct {
 
 	// SSHPreferAES256 offers AES-256 first in the SSH key exchange.
 	SSHPreferAES256 bool `json:",omitempty"`
-	
-	// PreferAES256 offers AES-256 first in the SSH key exchange.
-     PreferAES256 bool `json:",omitempty"`
 
 	// RequireVerifiedTLSCertificate rejects fronted meek dials which would
 	// accept any server certificate.
