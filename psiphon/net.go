@@ -433,7 +433,9 @@ func NewResolver(config *Config, deviceBinder DeviceBinder) *resolver.Resolver {
 		CacheExtensionVerifiedTTL: p.Duration(parameters.DNSResolverCacheExtensionVerifiedTTL),
 	}
 
-	if config.DNSServerGetter != nil {
+	if config.DisableSystemDNSResolver {
+		networkConfig.DisableDefaultResolver = true
+	} else if config.DNSServerGetter != nil {
 		networkConfig.GetDNSServers = config.DNSServerGetter.GetDNSServers
 	}
 
