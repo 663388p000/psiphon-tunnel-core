@@ -214,6 +214,9 @@ type MeekConfig struct {
 	// must not be set.
 	DisableSystemRootCAs bool
 
+	// RequireVerifiedCertificate fails the dial when no verify names are set.
+	RequireVerifiedCertificate bool
+
 	// ALPNProtocols optionally overrides the TLS ALPN protocols offered by the
 	// selected TLS profile.
 	ALPNProtocols []string
@@ -357,6 +360,9 @@ func DialMeek(
 	}
 
 	skipVerify := len(verifyServerNames) == 0
+	if meekConfig.RequireVerifiedCertificate && skipVerify {
+		return nil, errors.TraceNew("unverified server certificate not allowed")
+	}
 	if len(meekConfig.VerifyPins) > 0 && skipVerify {
 		return nil, errors.TraceNew(
 			"invalid config: VerifyServerName must be set when VerifyPins is set")
