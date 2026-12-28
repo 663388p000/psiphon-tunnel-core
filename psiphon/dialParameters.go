@@ -1909,6 +1909,7 @@ func MakeDialParameters(
 			VerifyPins:                    dialParams.MeekVerifyPins,
 			ALPNProtocols:                 dialParams.MeekTLSALPNProtocols,
 			DisableSystemRootCAs:          config.DisableSystemRootCAs,
+			RequireVerifiedCertificate:    config.RequireVerifiedTLSCertificate,
 			HostHeader:                    dialParams.MeekHostHeader,
 			TransformedHostName:           dialParams.MeekTransformedHostName,
 			ClientTunnelProtocol:          clientTunnelProtocol,
@@ -2407,8 +2408,14 @@ func (dialParams *DialParameters) applyFrontedMeekDialOverride(
 
 	if override.TLSProfile != "" &&
 		protocol.TunnelProtocolUsesMeekHTTPS(dialParams.TunnelProtocol) {
+		// A pinned profile excluded by LimitTLSProfiles is replaced.
+		tlsProfile := override.TLSProfile
+		limit := p.TLSProfiles(parameters.LimitTLSProfiles)
+		if len(limit) > 0 && !common.Contains(limit, tlsProfile) {
+			tlsProfile = limit[0]
+		}
 		err = dialParams.applyFrontedMeekDialOverrideTLSProfile(
-			p, override.TLSProfile)
+			p, tlsProfile)
 		if err != nil {
 			return false, errors.Trace(err)
 		}
