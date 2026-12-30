@@ -267,9 +267,6 @@ type NegotiatedAlgorithms struct {
 type Algorithms struct {
 	KeyExchanges   []string
 	Ciphers        []string
-
-	// [Psiphon] PreferAES256 moves AES-256 to the front of the client offer.
-	PreferAES256 bool
 	MACs           []string
 	HostKeys       []string
 	PublicKeyAuths []string
@@ -542,9 +539,9 @@ type Config struct {
 	// unspecified, a size suitable for the chosen cipher is used.
 	RekeyThreshold uint64
 
-   // PreferAES256 offers AES-256 first in the SSH key exchange.
+	// [Psiphon] PreferAES256 offers AES-256 first in the SSH key exchange.
 	PreferAES256 bool
-	
+
 	// The allowed key exchanges algorithms. If unspecified then a default set
 	// of algorithms is used. Unsupported values are silently ignored.
 	KeyExchanges []string
