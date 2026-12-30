@@ -149,9 +149,21 @@ func selectFrontedMeekCDNScanOverride(
 
 	state := getFrontedMeekCDNScanState(networkID, candidateSets)
 	preferredCandidates, skippedCandidates, shuffleKey := state.candidateHints()
-	if candidateNumber >= len(preferredCandidates)+candidateCount {
+
+	// [Psiphon]
+	// Wrap, rather than permanently exhaust, the candidate space. Without
+	// this, once every candidate -- including the user's own configured
+	// CDN edge IPs, which are tried first -- has been tried once in a
+	// session, every later fronted-meek-CDN dial attempt lands on this
+	// same exhausted candidateNumber (the counter that feeds it only
+	// advances on a non-exhausted selection) and is skipped for the rest
+	// of the session, so the user's own candidates are tried once near
+	// the start and then never revisited, even though nothing is actually
+	// wrong with them.
+	totalCandidates := len(preferredCandidates) + candidateCount
+	if candidateNumber >= totalCandidates {
 		state.recordExhausted()
-		return nil, nil, "", false, nil
+		candidateNumber = candidateNumber % totalCandidates
 	}
 
 	var candidate *parameters.FrontedMeekCDNScanCandidate
