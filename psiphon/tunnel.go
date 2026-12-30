@@ -1188,6 +1188,7 @@ func dialTunnel(
 		ClientVersion:   dialParams.SSHClientVersion,
 	}
 
+	sshClientConfig.PreferAES256 = config.SSHPreferAES256
 	sshClientConfig.KEXPRNGSeed = dialParams.SSHKEXSeed
 	sshClientConfig.ChannelWindowSize = sshChannelWindowSize
 	sshClientConfig.PacketTunnelChannelWindowSize = sshPacketTunnelChannelWindowSize
