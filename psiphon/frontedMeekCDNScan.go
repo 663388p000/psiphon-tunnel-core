@@ -228,10 +228,10 @@ func selectFrontedMeekCDNScanOverride(
 			VerifyServerNames: makeFrontedMeekCDNScanVerifyServerNames(*candidate),
 			ALPNProtocols:     []string{"http/1.1"},
 		    // [Psiphon] Chrome-83 (2020) is a stale ClientHello fingerprint by
-+			// now and a plausible reason CDN-fronting dials are universally
-+			// refused; Chrome-133 is the newest profile this fork's vendored
-+			// uTLS defines.
-+			TLSProfile:        "Chrome-133",
+			// now and a plausible reason CDN-fronting dials are universally
+			// refused; Chrome-133 is the newest profile this fork's vendored
+		    // uTLS defines.
+			TLSProfile:        "Chrome-133",
 			
 		},
 		candidate,
